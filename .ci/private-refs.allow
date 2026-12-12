@@ -7,3 +7,10 @@
 *:internal_caller          # Settings.internal_callers / request.state.internal_caller
 *:internal_service_token   # Settings field name for the caller-vouch token
 *:\.netloc                 # urlsplit().netloc — the guard's `ts\.net` rule matches "parts.netloc"
+
+# `tests/unit/test_environment_setting_resolution.py` reproduces, verbatim, the five
+# Service URLs the live coding-github pod receives — the `_LIVE_DEPLOYMENT_ENV` dict at
+# lines 103-106 (coding gateways) and 109 (secrets API). They are in-cluster endpoints
+# used as expected test values, not secrets. Pinned to the five exact key names so a
+# new `.svc.cluster.local` reference in this file is still reported.
+tests/unit/test_environment_setting_resolution.py:CODING_GITHUB_(CODING_(GATEWAY|CONTAINERS|SECURITY|ANALYSIS)|SECRETS_API)_URL  # `_LIVE_DEPLOYMENT_ENV` Service URLs, lines 103-106 and 109
